@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raman Rajani | Data Analyst Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.875rem; /* 3xl */
+            font-weight: 700; /* bold */
+            color: #1e293b; /* slate-800 */
+            margin-bottom: 3rem; /* mb-12 */
+            text-align: center;
+            letter-spacing: -0.025em; /* tracking-tight */
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6; /* blue-500 */
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        /* For the timeline */
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.75rem;
+            top: 0.25rem;
+            width: 1.25rem; /* Larger dot */
+            height: 1.25rem;
+            background-color: #3b82f6; /* bg-blue-500 */
+            border: 4px solid #f8fafc; /* slate-50 */
+            border-radius: 9999px; /* rounded-full */
+            z-index: 10;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -2.25rem;
+            top: 0.75rem;
+            width: 2px;
+            height: 100%;
+            background-color: #e2e8f0; /* slate-200 */
+        }
+         .timeline-item:last-child::after {
+            display: none;
+        }
+
+        /* Fade-in animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-800 font-poppins">Raman Rajani</a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#about" class="text-slate-600 hover:text-blue-600 transition-colors">About</a>
+                <a href="#skills" class="text-slate-600 hover:text-blue-600 transition-colors">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-blue-600 transition-colors">Projects</a>
+                <a href="#experience" class="text-slate-600 hover:text-blue-600 transition-colors">Experience</a>
+                <a href="#contact" class="text-slate-600 hover:text-blue-600 transition-colors">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-slate-200">
+            <a href="#about" class="block py-2 text-slate-600 hover:text-blue-600">About</a>
+            <a href="#skills" class="block py-2 text-slate-600 hover:text-blue-600">Skills</a>
+            <a href="#projects" class="block py-2 text-slate-600 hover:text-blue-600">Projects</a>
+            <a href="#experience" class="block py-2 text-slate-600 hover:text-blue-600">Experience</a>
+            <a href="#contact" class="block py-2 text-slate-600 hover:text-blue-600">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <section id="home" class="flex flex-col md:flex-row items-center justify-between py-16 md:py-24">
+            <div class="md:w-1/2 text-center md:text-left mb-12 md:mb-0">
+                <span class="text-blue-600 font-semibold tracking-wide">Hello, I'm Raman Rajani</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mt-2 mb-4 font-poppins">Data Analyst</h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    I transform complex datasets into compelling visualizations and actionable insights, driving strategic, data-driven business solutions.
+                </p>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="https://mavenanalytics.io/profile/Raman-Rajani/199897123" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-all shadow hover:shadow-lg">View My Work</a>
+                    <a href="#contact" class="bg-white text-slate-700 font-semibold px-6 py-3 rounded-lg hover:bg-slate-100 transition-all border border-slate-300">Get In Touch</a>
+                </div>
+            </div>
+            <div class="md:w-1/3">
+                <img src="https://media.licdn.com/dms/image/v2/D5635AQGZYP8zAs8ZlQ/profile-framedphoto-shrink_400_400/profile-framedphoto-shrink_400_400/0/1719436586830?e=1761418800&v=beta&t=Wdx0XJcICYhR2W8xXBsNJ9XeP_UYWLQRPOwuRdEcEEc" alt="Raman Rajani Professional Headshot" class="rounded-full shadow-2xl mx-auto w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-white">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 fade-in-section">
+            <h2 class="section-title">About Me</h2>
+            <div class="max-w-4xl mx-auto text-slate-600 text-lg leading-relaxed">
+                <p class="text-justify mb-4">
+                    With over five years of experience across the car leasing, insurance, and e-commerce industries, I've developed a deep-seated passion for turning raw data into strategic assets. My journey has been driven by a relentless curiosity to understand the 'why' behind business trends, which led me to pursue an MBA from Liverpool John Moores University.
+                </p>
+                <p class="text-justify">
+                    I thrive in collaborative environments where I can bridge the gap between business needs and technical solutions. From automating data cleaning processes to building intuitive, interactive dashboards, my focus is always on making data accessible, understandable, and impactful.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 bg-white rounded-lg shadow-inner fade-in-section">
+             <h2 class="section-title">Technical & Key Skills</h2>
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">Tools & Languages</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Power BI</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Tableau</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">SQL</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">MS Excel (Advanced)</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Python</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Jira</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">Core Competencies</h3>
+                         <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Data Visualization</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Data Modelling</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">ETL Processes</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">DAX Functions</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Data Storytelling</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Reporting</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">Business & PM Skills</h3>
+                         <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Business Intelligence</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Stakeholder Management</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Agile & Scrum</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Requirements Elicitation</span>
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">Process Improvement</span>
+                             <span class="bg-blue-100 text-blue-800 text-sm font-medium px-2.5 py-1 rounded-full">UAT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 fade-in-section">
+            <h2 class="section-title">Key Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Pharmaceutical Sales Analysis</h3>
+                    <p class="text-slate-600 mb-4 text-justify">Leveraged Power BI to analyze 25,000+ transactions, identifying key sales metrics, top products, and distributor performance to inform strategic decisions.</p>
+                    <span class="font-medium text-blue-600">Power BI, Data Modelling</span>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Amazon Sales Analysis</h3>
+                    <p class="text-slate-600 mb-4 text-justify">Explored a large e-commerce dataset to uncover sales trends, A.O.V., and top items, creating 15+ interactive visuals in Power BI for stakeholder insights.</p>
+                     <span class="font-medium text-blue-600">Power BI, Data Visualization</span>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Automated Insurance Portal</h3>
+                    <p class="text-slate-600 mb-4 text-justify">Contributed to the end-to-end development of a portal that cut policy-issuing time by 50% through automation and streamlined stakeholder communication.</p>
+                     <span class="font-medium text-blue-600">Agile, UAT, Stakeholder Mgmt</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 fade-in-section">
+             <h2 class="section-title">Professional Experience</h2>
+             <div class="max-w-3xl mx-auto pl-10">
+                 <div class="relative">
+                    <div class="timeline-item pb-12">
+                        <h3 class="text-lg font-semibold text-slate-800">Data Analyst</h3>
+                        <p class="text-sm text-slate-500 mb-2">Med Tour Easy | Aug 2024 - Present</p>
+                        <p class="text-slate-600 text-justify">Performed in-depth data analysis to provide data-driven recommendations, improving strategic decision-making.</p>
+                    </div>
+                     <div class="timeline-item pb-12">
+                        <h3 class="text-lg font-semibold text-slate-800">Power BI Developer</h3>
+                        <p class="text-sm text-slate-500 mb-2">Cognifyz Technologies | May 2024 - Jun 2024</p>
+                        <p class="text-slate-600 text-justify">Automated data cleaning with Power Query, saving 4+ hours of manual work, and designed an intuitive investment dashboard.</p>
+                    </div>
+                     <div class="timeline-item pb-12">
+                        <h3 class="text-lg font-semibold text-slate-800">Power BI Developer</h3>
+                        <p class="text-sm text-slate-500 mb-2">Psyliq | Apr 2024 - May 2024</p>
+                        <p class="text-slate-600 text-justify">Created multi-functional dashboards for HR, Pharma, and Health data, collaborating with teams to uncover critical insights.</p>
+                    </div>
+                    <div class="timeline-item pb-12">
+                        <h3 class="text-lg font-semibold text-slate-800">Data Analyst</h3>
+                        <p class="text-sm text-slate-500 mb-2">Unified Mentor Private Limited | Oct 2023 - Apr 2024</p>
+                        <p class="text-slate-600 text-justify">Used SQL for ETL processes and Python/Excel for data cleaning. Crafted reports on Hospitality, Crop, and Amazon Sales data.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="text-lg font-semibold text-slate-800">Senior Operations Executive (Data)</h3>
+                        <p class="text-sm text-slate-500 mb-2">Avis India | Oct 2019 - Oct 2021</p>
+                        <p class="text-slate-600 text-justify">Delivered actionable insights that drove business growth, increasing sales conversion by 15% and motor insurance sales by 40% through data analysis.</p>
+                    </div>
+                 </div>
+             </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-white rounded-lg shadow-inner fade-in-section">
+             <h2 class="section-title">Get In Touch</h2>
+             <div class="max-w-xl mx-auto text-center">
+                 <p class="text-lg text-slate-600 mb-8">
+                     I'm currently seeking new opportunities and would love to hear from you. Whether you have a question or just want to connect, feel free to reach out.
+                 </p>
+                 <div class="flex flex-col sm:flex-row justify-center items-center space-y-6 sm:space-y-0 sm:space-x-8 text-lg">
+                    <a href="mailto:rajani.raman93@gmail.com" class="inline-flex items-center text-slate-700 hover:text-blue-600 transition-colors group">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-slate-400 group-hover:text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        rajani.raman93@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/ramanrajani/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-slate-700 hover:text-blue-600 transition-colors group">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-slate-400 group-hover:text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn Profile
+                    </a>
+                 </div>
+             </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400">
+        <div class="container mx-auto px-6 py-6 text-center">
+            <p>&copy; 2025 Raman Rajani. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Fade-in on Scroll Animation ---
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
